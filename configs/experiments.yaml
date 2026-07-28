@@ -1,0 +1,37 @@
+# Planned YOLOv8 experiments for dense pedestrian detection.
+# Fill the metrics in results/metrics.md only after running each experiment.
+
+dataset:
+  name: MOT20
+  local_source: ../yolo
+  converted_output: datasets/mot20_yolo
+  class_names:
+    0: pedestrian
+
+split:
+  strategy: time_blocked_by_sequence
+  validation_ratio: 0.20
+  gap_ratio: 0.05
+  reason: avoid random adjacent-frame leakage between train and validation sets
+
+experiments:
+  - name: yolov8n_640_baseline
+    model: yolov8n.pt
+    image_size: 640
+    sliced_inference: false
+  - name: yolov8s_640_scale
+    model: yolov8s.pt
+    image_size: 640
+    sliced_inference: false
+  - name: yolov8n_1280_resolution
+    model: yolov8n.pt
+    image_size: 1280
+    sliced_inference: false
+  - name: yolov8s_1280_resolution
+    model: yolov8s.pt
+    image_size: 1280
+    sliced_inference: false
+  - name: yolov8s_1280_sliced_inference
+    model: runs/detect/yolov8s_1280_resolution/weights/best.pt
+    image_size: 1280
+    sliced_inference: true

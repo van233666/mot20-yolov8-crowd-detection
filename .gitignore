@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+
+# Local datasets and model artifacts
+data/
+datasets/
+MOT20*/
+runs/
+weights/
+*.pt
+*.pth
+*.onnx
+*.engine
+
+# Notebook and OS noise
+.ipynb_checkpoints/
+.DS_Store
+Thumbs.db
+
+# Local experiment logs
+wandb/
+mlruns/
