@@ -125,20 +125,27 @@ Copy verified results into `results/metrics.md`.
 
 ## Verified Results
 
-The first two verified runs compare model scale at the same `640 px` input size and `30 epochs` on the converted `MOT20-01` split.
+The verified runs compare model scale and input resolution using `30 epochs` on the converted `MOT20-01` split.
 
 | Model | Image Size | Epochs | Precision | Recall | mAP@0.5 | mAP@0.5:0.95 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | YOLOv8n | 640 | 30 | 0.930 | 0.785 | 0.891 | 0.554 |
 | YOLOv8s | 640 | 30 | 0.953 | 0.808 | 0.886 | 0.575 |
+| YOLOv8n | 1280 | 30 | 0.956 | 0.831 | 0.919 | 0.596 |
 
-Validation set: 86 images and 4,193 pedestrian instances. Full metrics are in `results/yolov8n_640_baseline_e30_metrics.json` and `results/yolov8s_640_scale_e30_metrics.json`.
+Validation set: 86 images and 4,193 pedestrian instances. Full metrics are stored as JSON files in `results/`.
 
 At the same input size, the larger `YOLOv8s` model improved recall and mAP@0.5:0.95, while mAP@0.5 remained comparable. This makes the result more useful as an ablation than as a single-score leaderboard claim.
+
+Increasing `YOLOv8n` input size from 640 px to 1280 px produced the strongest gain so far, improving recall from `0.785` to `0.831` and mAP@0.5:0.95 from `0.554` to `0.596`.
 
 YOLOv8n training curves:
 
 ![YOLOv8n 640 baseline training curves](results/figures/yolov8n_640_baseline_e30_results.png)
+
+YOLOv8n 1280 training curves:
+
+![YOLOv8n 1280 resolution training curves](results/figures/yolov8n_1280_resolution_e30_results.png)
 
 YOLOv8s training curves:
 
@@ -147,6 +154,10 @@ YOLOv8s training curves:
 YOLOv8n validation predictions:
 
 ![YOLOv8n 640 validation predictions](results/figures/yolov8n_640_baseline_e30_val_predictions.jpg)
+
+YOLOv8n 1280 validation predictions:
+
+![YOLOv8n 1280 validation predictions](results/figures/yolov8n_1280_resolution_e30_val_predictions.jpg)
 
 YOLOv8s validation predictions:
 
@@ -166,7 +177,7 @@ Select representative outputs and document failure cases in `results/failure_cas
 | --- | --- | ---: | --- |
 | Baseline | YOLOv8n | 640 | Completed: mAP@0.5 0.891, recall 0.785 |
 | Model scale | YOLOv8s | 640 | Completed: recall 0.808, mAP@0.5:0.95 0.575 |
-| Higher resolution | YOLOv8n | 1280 | Test sensitivity to small and distant pedestrians |
+| Higher resolution | YOLOv8n | 1280 | Completed: mAP@0.5 0.919, recall 0.831 |
 | Higher resolution + scale | YOLOv8s | 1280 | Main candidate for improved recall |
 | Sliced inference | YOLOv8s | 1280 | Test an inference-only strategy for small targets |
 
