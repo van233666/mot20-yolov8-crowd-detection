@@ -44,8 +44,10 @@ Expected local layout:
 │   └── methodology.md
 ├── results/
 │   ├── failure_cases/
+│   │   └── analysis.md
 │   └── metrics.md
 ├── scripts/
+│   ├── analyze_failure_cases.py
 │   ├── convert_mot_to_yolo.py
 │   ├── evaluate_yolov8.py
 │   ├── predict_and_visualize.py
@@ -178,7 +180,15 @@ YOLOv8s 1280 validation predictions:
 python scripts/predict_and_visualize.py --weights runs/detect/yolov8s_1280_resolution_e30/weights/best.pt --source datasets/mot20_yolo/images/val --imgsz 1280 --name predictions_1280
 ```
 
-Select representative outputs and document failure cases in `results/failure_cases/`.
+## Failure-Case Analysis
+
+The best verified run, `YOLOv8s` at 1280 px, was further analyzed with IoU >= 0.5 matching to identify representative dense-scene errors. See [`results/failure_cases/analysis.md`](results/failure_cases/analysis.md) for annotated frames and focused crops.
+
+| Case | Frame | FP | FN | Main Issue |
+| --- | --- | ---: | ---: | --- |
+| Missed detections | `MOT20-01_000410.jpg` | 5 | 10 | Overlapping pedestrians in dense regions |
+| False positives | `MOT20-01_000412.jpg` | 9 | 8 | Human-like fragments and crowd clutter |
+| Hard frame | `MOT20-01_000414.jpg` | 7 | 9 | Mixed occlusion and small pedestrian targets |
 
 ## Planned Experiments
 

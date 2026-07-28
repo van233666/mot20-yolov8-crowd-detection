@@ -1,11 +1,13 @@
 # Failure-Case Gallery
 
-Add representative images after running inference. Each case should explain why the detector failed and what experiment was designed to test the issue.
+This folder contains representative error-analysis artifacts for the best verified run, `YOLOv8s` at 1280 px.
 
-Recommended examples:
+Open [`analysis.md`](analysis.md) for the summary table, annotated full-frame images, focused crops, and interpretation notes.
 
-| Case | Image | Failure Type | Explanation | Follow-up Experiment |
-| --- | --- | --- | --- | --- |
-| 1 | TBD | Heavy occlusion | Multiple pedestrians overlap in dense regions. | Higher resolution and sliced inference |
-| 2 | TBD | Far-field small pedestrian | Targets occupy very few pixels. | 1280 px training/evaluation |
-| 3 | TBD | False positive | Background structure resembles a person. | Confidence threshold and error review |
+Generated artifacts:
+
+| File | Purpose |
+| --- | --- |
+| `analysis.md` | Human-readable failure-case report |
+| `failure_case_summary.csv` | Per-frame GT/TP/FP/FN matching summary |
+| `case_*_*.jpg` | Annotated full-frame and crop visualizations |
