@@ -123,6 +123,24 @@ python scripts/evaluate_yolov8.py --weights runs/detect/yolov8s_1280_resolution/
 
 Copy verified results into `results/metrics.md`.
 
+## Baseline Result
+
+The first verified baseline uses `YOLOv8n`, `640 px`, and `30 epochs` on the converted `MOT20-01` split.
+
+| Model | Image Size | Epochs | Precision | Recall | mAP@0.5 | mAP@0.5:0.95 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| YOLOv8n | 640 | 30 | 0.930 | 0.785 | 0.891 | 0.554 |
+
+Validation set: 86 images and 4,193 pedestrian instances. Full metrics are in `results/yolov8n_640_baseline_e30_metrics.json`.
+
+Training curves:
+
+![YOLOv8n 640 baseline training curves](results/figures/yolov8n_640_baseline_e30_results.png)
+
+Validation predictions:
+
+![YOLOv8n 640 validation predictions](results/figures/yolov8n_640_baseline_e30_val_predictions.jpg)
+
 ## Visualize Predictions
 
 ```bash
@@ -135,7 +153,7 @@ Select representative outputs and document failure cases in `results/failure_cas
 
 | Experiment | Model | Image Size | Purpose |
 | --- | --- | ---: | --- |
-| Baseline | YOLOv8n | 640 | Establish a reproducible baseline |
+| Baseline | YOLOv8n | 640 | Completed: mAP@0.5 0.891, recall 0.785 |
 | Model scale | YOLOv8s | 640 | Test whether a larger model helps dense scenes |
 | Higher resolution | YOLOv8n | 1280 | Test sensitivity to small and distant pedestrians |
 | Higher resolution + scale | YOLOv8s | 1280 | Main candidate for improved recall |

@@ -16,7 +16,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--device", default=None, help="CUDA device ID, cpu, or None for auto.")
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--workers", type=int, default=4)
-    parser.add_argument("--project", default="runs/detect")
+    parser.add_argument("--project", default=None, help="Optional Ultralytics output project directory.")
     parser.add_argument("--name", default=None)
     return parser.parse_args()
 
@@ -26,18 +26,21 @@ def main() -> None:
     model = YOLO(args.model)
     run_name = args.name or f"{Path(args.model).stem}_{args.imgsz}"
 
-    model.train(
-        data=str(args.data),
-        imgsz=args.imgsz,
-        epochs=args.epochs,
-        batch=args.batch,
-        device=args.device,
-        seed=args.seed,
-        workers=args.workers,
-        project=args.project,
-        name=run_name,
-        exist_ok=True,
-    )
+    train_kwargs = {
+        "data": str(args.data),
+        "imgsz": args.imgsz,
+        "epochs": args.epochs,
+        "batch": args.batch,
+        "device": args.device,
+        "seed": args.seed,
+        "workers": args.workers,
+        "name": run_name,
+        "exist_ok": True,
+    }
+    if args.project:
+        train_kwargs["project"] = args.project
+
+    model.train(**train_kwargs)
 
 
 if __name__ == "__main__":
