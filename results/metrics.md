@@ -5,7 +5,7 @@ Fill this table only with metrics generated from reproducible runs. Do not use e
 | Experiment | Model | Image Size | Sliced Inference | mAP@0.5 | mAP@0.5:0.95 | Precision | Recall | Notes |
 | --- | --- | ---: | --- | ---: | ---: | ---: | ---: | --- |
 | Baseline | YOLOv8n | 640 | No | 0.891 | 0.554 | 0.930 | 0.785 | 30 epochs on MOT20-01, time-blocked validation |
-| Model scale | YOLOv8s | 640 | No | TBD | TBD | TBD | TBD | Tests whether larger model helps dense scenes |
+| Model scale | YOLOv8s | 640 | No | 0.886 | 0.575 | 0.953 | 0.808 | Larger model improved recall and stricter localization, with similar mAP@0.5 |
 | Higher resolution | YOLOv8n | 1280 | No | TBD | TBD | TBD | TBD | Tests small/far-field pedestrian sensitivity |
 | Higher resolution + scale | YOLOv8s | 1280 | No | TBD | TBD | TBD | TBD | Main training candidate |
 | Sliced inference | YOLOv8s | 1280 | Yes | TBD | TBD | TBD | TBD | Inference-only small-object strategy |
@@ -17,9 +17,9 @@ Fill this table only with metrics generated from reproducible runs. Do not use e
 - Dataset files and model weights are not committed to GitHub.
 - Each final number should link to a training log, validation command, or exported JSON file.
 
-## Verified Baseline
+## Verified Runs
 
-Validation command:
+YOLOv8n baseline validation command:
 
 ```bash
 python scripts/evaluate_yolov8.py --weights runs/detect/yolov8n_640_baseline_e30/weights/best.pt --data datasets/mot20_yolo/mot20.yaml --imgsz 640 --output results/yolov8n_640_baseline_e30_metrics.json
@@ -32,3 +32,15 @@ runs/detect/runs/detect/yolov8n_640_baseline_e30/weights/best.pt
 ```
 
 The exported metrics are stored in `results/yolov8n_640_baseline_e30_metrics.json`.
+
+YOLOv8s model-scale validation command:
+
+```bash
+python scripts/evaluate_yolov8.py --weights runs/detect/yolov8s_640_scale_e30/weights/best.pt --data datasets/mot20_yolo/mot20.yaml --imgsz 640 --output results/yolov8s_640_scale_e30_metrics.json
+```
+
+The exported metrics are stored in `results/yolov8s_640_scale_e30_metrics.json`.
+
+## Ablation Note
+
+At the same 640 px input size, `YOLOv8s` increased recall from `0.785` to `0.808` and mAP@0.5:0.95 from `0.554` to `0.575`, while mAP@0.5 stayed comparable (`0.891` vs. `0.886`). This suggests the larger model helped stricter localization and missed detections more than the loose IoU=0.5 metric.
