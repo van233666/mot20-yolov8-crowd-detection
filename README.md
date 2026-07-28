@@ -106,19 +106,19 @@ datasets/mot20_yolo/mot20.yaml
 Baseline:
 
 ```bash
-python scripts/train_yolov8.py --data datasets/mot20_yolo/mot20.yaml --model yolov8n.pt --imgsz 640 --epochs 50 --batch 8 --name yolov8n_640_baseline
+python scripts/train_yolov8.py --data datasets/mot20_yolo/mot20.yaml --model yolov8n.pt --imgsz 640 --epochs 30 --batch 8 --name yolov8n_640_baseline_e30
 ```
 
 Higher-resolution experiment:
 
 ```bash
-python scripts/train_yolov8.py --data datasets/mot20_yolo/mot20.yaml --model yolov8s.pt --imgsz 1280 --epochs 50 --batch 4 --name yolov8s_1280_resolution
+python scripts/train_yolov8.py --data datasets/mot20_yolo/mot20.yaml --model yolov8s.pt --imgsz 1280 --epochs 30 --batch 4 --name yolov8s_1280_resolution_e30
 ```
 
 ## Evaluate
 
 ```bash
-python scripts/evaluate_yolov8.py --weights runs/detect/yolov8s_1280_resolution/weights/best.pt --data datasets/mot20_yolo/mot20.yaml --imgsz 1280 --output results/yolov8s_1280_metrics.json
+python scripts/evaluate_yolov8.py --weights runs/detect/yolov8s_1280_resolution_e30/weights/best.pt --data datasets/mot20_yolo/mot20.yaml --imgsz 1280 --output results/yolov8s_1280_resolution_e30_metrics.json
 ```
 
 Copy verified results into `results/metrics.md`.
@@ -132,12 +132,13 @@ The verified runs compare model scale and input resolution using `30 epochs` on 
 | YOLOv8n | 640 | 30 | 0.930 | 0.785 | 0.891 | 0.554 |
 | YOLOv8s | 640 | 30 | 0.953 | 0.808 | 0.886 | 0.575 |
 | YOLOv8n | 1280 | 30 | 0.956 | 0.831 | 0.919 | 0.596 |
+| YOLOv8s | 1280 | 30 | 0.960 | 0.854 | 0.924 | 0.613 |
 
 Validation set: 86 images and 4,193 pedestrian instances. Full metrics are stored as JSON files in `results/`.
 
 At the same input size, the larger `YOLOv8s` model improved recall and mAP@0.5:0.95, while mAP@0.5 remained comparable. This makes the result more useful as an ablation than as a single-score leaderboard claim.
 
-Increasing `YOLOv8n` input size from 640 px to 1280 px produced the strongest gain so far, improving recall from `0.785` to `0.831` and mAP@0.5:0.95 from `0.554` to `0.596`.
+Increasing input size from 640 px to 1280 px produced a clear gain for both model sizes. The best verified run is `YOLOv8s` at 1280 px, improving recall from the `YOLOv8n` 640 px baseline by `0.069` and mAP@0.5:0.95 by `0.059`.
 
 YOLOv8n training curves:
 
@@ -151,6 +152,10 @@ YOLOv8s training curves:
 
 ![YOLOv8s 640 scale training curves](results/figures/yolov8s_640_scale_e30_results.png)
 
+YOLOv8s 1280 training curves:
+
+![YOLOv8s 1280 resolution training curves](results/figures/yolov8s_1280_resolution_e30_results.png)
+
 YOLOv8n validation predictions:
 
 ![YOLOv8n 640 validation predictions](results/figures/yolov8n_640_baseline_e30_val_predictions.jpg)
@@ -163,10 +168,14 @@ YOLOv8s validation predictions:
 
 ![YOLOv8s 640 validation predictions](results/figures/yolov8s_640_scale_e30_val_predictions.jpg)
 
+YOLOv8s 1280 validation predictions:
+
+![YOLOv8s 1280 validation predictions](results/figures/yolov8s_1280_resolution_e30_val_predictions.jpg)
+
 ## Visualize Predictions
 
 ```bash
-python scripts/predict_and_visualize.py --weights runs/detect/yolov8s_1280_resolution/weights/best.pt --source datasets/mot20_yolo/images/val --imgsz 1280 --name predictions_1280
+python scripts/predict_and_visualize.py --weights runs/detect/yolov8s_1280_resolution_e30/weights/best.pt --source datasets/mot20_yolo/images/val --imgsz 1280 --name predictions_1280
 ```
 
 Select representative outputs and document failure cases in `results/failure_cases/`.
@@ -178,7 +187,7 @@ Select representative outputs and document failure cases in `results/failure_cas
 | Baseline | YOLOv8n | 640 | Completed: mAP@0.5 0.891, recall 0.785 |
 | Model scale | YOLOv8s | 640 | Completed: recall 0.808, mAP@0.5:0.95 0.575 |
 | Higher resolution | YOLOv8n | 1280 | Completed: mAP@0.5 0.919, recall 0.831 |
-| Higher resolution + scale | YOLOv8s | 1280 | Main candidate for improved recall |
+| Higher resolution + scale | YOLOv8s | 1280 | Completed: best run, recall 0.854, mAP@0.5:0.95 0.613 |
 | Sliced inference | YOLOv8s | 1280 | Test an inference-only strategy for small targets |
 
 ## What This Project Demonstrates
