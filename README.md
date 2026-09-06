@@ -2,6 +2,8 @@
 
 YOLOv8-based dense pedestrian detection experiments on MOT20, with controlled ablations and failure-case analysis for crowded, occluded scenes.
 
+Repository: https://github.com/van233666/mot20-yolov8-crowd-detection
+
 ## Project Motivation
 
 Dense crowd scenes are difficult for object detectors because pedestrians are often heavily occluded, small, or visually merged with nearby people. This project studies how model scale, input resolution, and inference strategy affect pedestrian recall and error patterns on MOT20.
@@ -103,6 +105,14 @@ The generated dataset file is:
 datasets/mot20_yolo/mot20.yaml
 ```
 
+## Validate the Converted Dataset
+
+Run this before training to check image/label pairing, normalized coordinates, class IDs, and train/validation frame overlap:
+
+```bash
+python scripts/validate_dataset.py --dataset datasets/mot20_yolo --output results/dataset_validation.json
+```
+
 ## Train
 
 Baseline:
@@ -141,6 +151,8 @@ Validation set: 86 images and 4,193 pedestrian instances. Full metrics are store
 At the same input size, the larger `YOLOv8s` model improved recall and mAP@0.5:0.95, while mAP@0.5 remained comparable. This makes the result more useful as an ablation than as a single-score leaderboard claim.
 
 Increasing input size from 640 px to 1280 px produced a clear gain for both model sizes. The best verified run is `YOLOv8s` at 1280 px, improving recall from the `YOLOv8n` 640 px baseline by `0.069` and mAP@0.5:0.95 by `0.059`.
+
+These are controlled results on one local `MOT20-01` sequence. They are not an official full-MOT20 benchmark score and should not be presented as such.
 
 YOLOv8n training curves:
 
@@ -207,6 +219,10 @@ The best verified run, `YOLOv8s` at 1280 px, was further analyzed with IoU >= 0.
 - Running controlled model and resolution ablations
 - Reporting detection metrics without fabricated values
 - Analyzing failure cases under occlusion and far-field small targets
+
+## Scope and Limitations
+
+This project began as an undergraduate course assignment and was extended with reproducible conversion, training, evaluation, and failure-analysis utilities. The current reported experiment uses one `MOT20-01` sequence, a time-blocked validation split, and four 30-epoch YOLOv8 runs. The main limitations are limited cross-sequence generalization evidence, no repeated-seed confidence intervals, and no completed sliced-inference comparison. These limitations are part of the result interpretation.
 
 ## Notes
 

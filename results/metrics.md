@@ -25,7 +25,7 @@ YOLOv8n baseline validation command:
 python scripts/evaluate_yolov8.py --weights runs/detect/yolov8n_640_baseline_e30/weights/best.pt --data datasets/mot20_yolo/mot20.yaml --imgsz 640 --output results/yolov8n_640_baseline_e30_metrics.json
 ```
 
-Because the first local training run was executed before the output-path cleanup, the local weight path was:
+The first local training run was executed before the output-path cleanup, so its historical local weight path was:
 
 ```text
 runs/detect/runs/detect/yolov8n_640_baseline_e30/weights/best.pt

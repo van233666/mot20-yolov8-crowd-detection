@@ -14,6 +14,12 @@ split:
   gap_ratio: 0.05
   reason: avoid random adjacent-frame leakage between train and validation sets
 
+reproducibility:
+  seed: 42
+  workers: 4
+  epochs: 30
+  close_mosaic: 10
+
 experiments:
   - name: yolov8n_640_baseline
     model: yolov8n.pt
@@ -32,6 +38,6 @@ experiments:
     image_size: 1280
     sliced_inference: false
   - name: yolov8s_1280_sliced_inference
-    model: runs/detect/yolov8s_1280_resolution/weights/best.pt
+    model: runs/detect/yolov8s_1280_resolution_e30/weights/best.pt
     image_size: 1280
     sliced_inference: true
